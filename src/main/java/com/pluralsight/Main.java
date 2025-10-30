@@ -22,19 +22,51 @@ public class Main {
 
         // print the description for each asset in the ArrayList
         for (Asset asset: assets) {
-            System.out.println(asset.getDescription());
-            System.out.println(asset.getDateAcquired());
-            System.out.println(asset.getOriginalCost());
-            System.out.println(asset.getValue());
+            String message = String.format("|%s|%s|%s|%s|", center(asset.getDescription(), 15), center(asset.getDateAcquired(), 15), center(asset.getOriginalCost(), 15), center(asset.getValue(), 15));
 
-            if (asset instanceof House)
-                System.out.println(((House) asset).getAddress());
-            if (asset instanceof Vehicle) {
-                System.out.println(((Vehicle) asset).getYear());
-                System.out.println(((Vehicle) asset).getMakeModel());
+            if (asset instanceof House h)
+                message +=  center(h.getAddress(), 15) + "|";
+            if (asset instanceof Vehicle v) {
+                message +=  center(v.getYear(), 15) + "|";
+                message += center(v.getMakeModel(), 15) + "|";
             }
-            System.out.println();
+            System.out.println(message);
         }
+    }
+
+    // this method returns a centered input string
+    private static String center(String text, int width) {
+        if (text == null || width <= text.length()) {
+            return text;
+        }
+        int padding = width - text.length();
+        int padStart = padding / 2;
+        int padEnd = padding - padStart;
+        return " ".repeat(padStart) + text + " ".repeat(padEnd);
+    }
+
+    private static String center(int input, int width) {
+        String text = String.valueOf(input);
+        if (text == null || width <= text.length()) {
+            return text;
+        }
+        int padding = width - text.length();
+        int padStart = padding / 2;
+        int padEnd = padding - padStart;
+        return " ".repeat(padStart) + text + " ".repeat(padEnd);
+    }
+
+    private static String center(double input, int width) {
+
+        String text = String.valueOf(input);
+
+        if (text == null || width <= text.length()) {
+            return text;
+        }
+        int padding = width - text.length();
+        int padStart = padding / 2;
+        int padEnd = padding - padStart;
+        return " ".repeat(padStart) + text + " ".repeat(padEnd);
     }
 
 }
